@@ -83,7 +83,6 @@ Multiple linear regression was chosen to quantify how key operational variables 
 
 ### Regression Equation
 
-```text
 Revenue = Intercept (by Room Class)
         + 77,184 × Capacity (per 1 SD)
         + 21,294 × Average_Rating (per 1 SD)
