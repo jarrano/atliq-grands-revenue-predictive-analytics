@@ -223,4 +223,4 @@ Thanks to the **Codebasics** team, under the mentorship of **Dhaval Patel** and 
 
 ---
 
-*Article originally published on [LinkedIn](https://www.linkedin.com/pulse/forecast-facts-optimizing-revenue-through-predictive-jorge-a-%E8%89%BE%E6%9D%B0--9o8yc/), 20 July 2025.*
+*Article originally published on [LinkedIn](https://www.linkedin.com/pulse/forecast-facts-optimizing-revenue-through-predictive-jorge-a-%E8%89%BE%E6%9D%B0--9o8yc/).*
