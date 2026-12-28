@@ -1,0 +1,19 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Minitab temporary files
+*.mtw
+*.bak
+
+# Power BI temporary
+*.pbix~
+~$*.pbix
+
+# Python / R (if added later)
+__pycache__/
+.ipynb_checkpoints/
+.Rhistory
