@@ -60,8 +60,6 @@ Before modeling, the business needed proof of **where** and **how much** revenue
 
 *The live dashboard visualizes occupancy rates, RevPAR, seasonal trends, and customer booking behaviors — critical for making data-driven decisions in the hospitality industry. It enables actionable insights to optimize pricing strategies, improve guest experiences, and boost overall revenue.*
 
-**Live Dashboard:** [Explore the interactive dashboard here — Hospitality Domain](https://lnkd.in/xxx) *(placeholder — insert public link before publishing)*
-
 > The dashboard establishes the **problem** and frames the **strategic question**. It does not explain the problem — that is the role of the statistical model in the next section.
 
 ---
