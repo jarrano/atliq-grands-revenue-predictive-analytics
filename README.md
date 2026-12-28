@@ -83,6 +83,148 @@ Multiple linear regression was chosen to quantify how key operational variables 
 
 ### Regression Equation
 
-Revenue = Intercept (by Room Class)
-        + 77,184 × Capacity (per 1 SD)
-        + 21,294 × Average_Rating (per 1 SD)
+    Revenue = Intercept (by Room Class)
+            + 77,184 × Capacity (per 1 SD)
+            + 21,294 × Average_Rating (per 1 SD)
+
+**Two structural notes:**
+1. **Room class is categorical**, so the model assigns a **base revenue intercept per class**, while capacity and rating contribute a shared marginal effect across all classes.
+2. **The coefficients are per 1 standard deviation (SD)** — the Minitab output labels the effect as *"$ per 1 SD increase."* Raw-unit interpretation (e.g., "per additional room") requires the descriptive statistics table (means and SDs), a documented next step.
+
+---
+
+## 5. Model Results — and What They Mean for the Strategy
+
+### Coefficient Impact on Revenue
+
+![Visualizing Coefficient Impact on Revenue](docs/images/coefficient-impact.png)
+
+| Predictor | Coefficient | Strategic Reading |
+|---|---|---|
+| **Capacity** | +77,184 | Capacity expansion is the **largest revenue lever** — ~$77K per 1 SD increase |
+| **Average_Rating** | +21,294 | Rating improvement is a **meaningful but secondary lever** — ~$21K per 1 SD increase |
+| **Room Class** | Base intercept by class | Portfolio mix is a **structural lever** — see below |
+
+### Base Revenue by Room Class
+
+![Base Revenue by Room Class](docs/images/base-revenue-room-class.png)
+
+| Room Class | Base Revenue (Intercept) |
+|---|---|
+| Standard | 104,494 |
+| Elite | 150,682 |
+| Premium | 207,630 |
+| Presidential | 250,967 |
+
+**Strategic reading:** Premium and Presidential suites consistently deliver structurally higher baseline revenue, while capacity and rating provide shared marginal lift across all classes. The strategy must therefore operate on **two axes simultaneously** — portfolio mix and operational levers.
+
+**Statistical significance:** all predictors have very significant P-values.
+
+**Explanatory power:** R² = **40.4%** — the model is a solid strategic foundation, but **59.6% of revenue variation remains driven by other factors**. This is not a weakness to hide; it is a **mapped boundary of the strategy** — it tells decision-makers exactly where additional intelligence is required.
+
+---
+
+## 6. Prediction Simulation — Decision-Ready Numbers
+
+> **This section demonstrates that the model converts into a forward-looking decision tool.**
+
+**Worked example** — Premium room, 1 SD above mean capacity, 1 SD above mean rating:
+
+    Revenue = 207,630
+            + 77,184 × (1)
+            + 21,294 × (1)
+            = $306,108
+
+**Strategic interpretation:** A Premium room operating one standard deviation above the sample average in both levers is predicted to generate **~$306K**. Moving from mean to +1 SD in capacity alone adds ~$77K; rating alone adds ~$21K — **capacity is the dominant lever, rating the secondary one.**
+
+**Caveat:** because the coefficients are per-SD, a raw-unit simulation (e.g., "add 10 rooms" or "raise rating from 3.6 to 4.2") requires the Minitab descriptive statistics (mean and SD of each predictor), to be added to `docs/minitab-output/` to complete this section.
+
+---
+
+## 7. Strategic Implications and Decision Boundaries
+
+### What the Model Says to Do
+
+- **Maximize Capacity Utilization** — biggest revenue driver
+- **Prioritize Premium/Presidential Rooms** — highest revenue contribution
+- **Improve Customer Ratings** — smaller but meaningful impact
+
+**Decision boundary:** Monitor demand trends **before** expanding room class inventory.
+
+### What the Model Does Not Yet Capture
+
+- **R² = 40.4%** — 59.6% of revenue variation is unexplained; the strategy is directional, not exhaustive
+- **Systematic underprediction above $200K** — high-revenue scenarios are consistently underpredicted
+
+![Actual vs Predict Revenue: Opportunities for Model Refinement](docs/images/actual-vs-predict.png)
+
+**The underprediction is a strategic signal, not a statistical anomaly** — it points to **uncaptured variables** (e.g., seasonal demand, special events driving unexpected premium bookings) and therefore **untapped revenue potential** — real money left on the table.
+
+**Opportunity:** Add or refine predictors to improve explanatory power and predictive accuracy — particularly for high-revenue scenarios.
+
+---
+
+## 8. Strategic Conclusion
+
+When it comes to investment decisions, we need three critical elements: **reliable data, analytical tools, and crystal-clear visualization**. These aren't nice-to-haves — they're essential for mitigating risk and uncovering valuable opportunities.
+
+The regression model, with **40.4% explanatory power**, gives a solid starting point. It clarifies key revenue drivers like capacity, guest ratings, and room class performance. The high-revenue underprediction is where the real opportunity lies — **untapped potential representing real money left on the table**.
+
+> *"The days of gut-feel investing are over. Today's competitive landscape demands precision."*
+> By combining Minitab's rigorous statistical capabilities with Power BI's dynamic visualization tools, we're not just making decisions — we're **crafting strategies**: spotting risks before they materialize, optimizing pricing in real time, and identifying the high-value opportunities that separate market leaders from the rest of the pack.
+
+This isn't just a number; it's how we turn data insights into **sustainable competitive advantage**.
+
+---
+
+## 9. Methodology, Data, and Enabling Instruments
+
+| Instrument | Role in the Strategy |
+|---|---|
+| **Power BI** | Diagnostic evidence — live KPI dashboard |
+| **Minitab** | Statistical solution — multiple regression, significance testing, residual analysis |
+
+### Glossary
+
+- **RevPAR** — Revenue per Available Room
+- **DSRN** — Daily Sellable Room Nights
+- **DBRN** — Daily Booked Room Nights
+- **DURN** — Daily Utilized Room Nights
+- **ADR** — Average Daily Rate
+- **Intercept** — baseline revenue when both rating and capacity are at their reference (zero) level
+
+### Dataset (5 CSVs, May–July)
+
+| File | Description |
+|---|---|
+| `dim_date` | date, mmm yy, week no, day_type (Weekend/Weekday) |
+| `dim_hotels` | property_id, property_name, category (Luxury/Business), city |
+| `dim_rooms` | room_id (RT1–RT4), room_class (Standard/Elite/Premium/Presidential) |
+| `fact_aggregated_bookings` | property_id, check_in_date, room_category, successful_bookings, capacity |
+| `fact_bookings` | booking_id, property_id, booking dates, no_guests, room_category, booking_platform, ratings_given, booking_status, revenue_generated, revenue_realized |
+
+### Repository Structure
+
+    atliq-grands-revenue-predictive-analytics/
+    ├── README.md
+    ├── docs/
+    │   ├── minitab-output/         ← regression output, ANOVA, residual plots, descriptives
+    │   ├── methodology.md          ← model specification & assumptions
+    │   ├── dashboard-preview.png   ← Power BI live dashboard
+    │   └── images/
+    │       ├── coefficient-impact.png
+    │       ├── base-revenue-room-class.png
+    │       └── actual-vs-predict.png
+    ├── data/                       ← the 5 CSVs + meta_data_hospitality.txt
+    └── outputs/
+        └── prediction-simulation.md
+
+---
+
+## Acknowledgments
+
+Thanks to the **Codebasics** team, under the mentorship of **Dhaval Patel** and **Hemanand Vadivel**.
+
+---
+
+*Article originally published on [LinkedIn](https://www.linkedin.com/pulse/forecast-facts-optimizing-revenue-through-predictive-jorge-a-%E8%89%BE%E6%9D%B0--9o8yc/), 20 July 2025.*
