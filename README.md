@@ -12,8 +12,6 @@ AtliQ Grands, a chain of five-star hotels operating across India for over 20 yea
 
 This project does not merely build a dashboard or fit a regression. It **empowers a business strategy** — a diagnostic-to-prescriptive framework in which live KPI evidence quantifies the problem, statistical modeling identifies and measures its revenue drivers, and the resulting predictive model informs **investment prioritization, capacity planning, quality improvement, and performance benchmarking**.
 
-> *"The tools are instruments. What this project empowers is the business strategy it serves."*
-
 Power BI provides the diagnostic evidence; Minitab provides the statistical solution. **The strategy is the deliverable.**
 
 ---
