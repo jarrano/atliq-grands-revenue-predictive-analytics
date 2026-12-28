@@ -56,7 +56,7 @@ Before modeling, the business needed proof of **where** and **how much** revenue
 
 ### Dashboard Preview
 
-**Live Dashboard:** [Explore the interactive dashboard here — Hospitality Domain]([YOUR_POWER_BI_PUBLIC_LINK](https://app.powerbi.com/view?r=eyJrIjoiNjBiNGQzNWItMjdkMy00YzNkLWJmMzktZDZiOTc0OGE1Y2FmIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9))
+**Live Dashboard:** [Explore the interactive dashboard here — Hospitality Domain]([YOUR_POWER_BI_PUBLIC_LINK](https://app.powerbi.com/view?r=eyJrIjoiNjBiNGQzNWItMjdkMy00YzNkLWJmMzktZDZiOTc0OGE1Y2FmIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9)
 
 *The live dashboard visualizes occupancy rates, RevPAR, seasonal trends, and customer booking behaviors — critical for making data-driven decisions in the hospitality industry. It enables actionable insights to optimize pricing strategies, improve guest experiences, and boost overall revenue.*
 
